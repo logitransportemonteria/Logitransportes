@@ -1,0 +1,27 @@
+name: Extraer proyecto Logitransportes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extraer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extraer archivos
+        run: |
+          unzip -o Logitransportes_completo.zip -d /tmp/logi
+          cp -R /tmp/logi/logitransportes-completo/. .
+          rm Logitransportes_completo.zip
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Preparar proyecto para publicar"
+          git push
